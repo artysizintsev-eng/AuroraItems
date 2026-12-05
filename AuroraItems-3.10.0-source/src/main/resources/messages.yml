@@ -1,0 +1,422 @@
+# AuroraItems 3.0 — настройка сообщений, Paper 1.21.1.
+# enabled: false — выключить ВСЕ сообщения AuroraItems в чате и над хотбаром.
+# chat-enabled / actionbar-enabled — отдельные переключатели каналов.
+# У каждого сообщения свой enabled; text: '' также отключает его.
+# text поддерживает строку или список строк, &a, &#FFAA00 и MiniMessage.
+# {id}, {player}, {amount} и другие параметры берите из исходного text.
+# prefix: false внутри сообщения убирает префикс только у него.
+# Перезагрузка: /auroraitems reload messages (право auroraitems.reload, по умолчанию OP).
+# Некорректный YAML при reload НЕ заменяет работающие настройки.
+# Меню, игровые ограничения, консольные ошибки и вывод команд способностей
+# (say, give и т.п.) этим файлом не отключаются.
+# Внимание: отключив input-* и input-cancel-hint, вы скроете подсказки ввода редактора.
+
+enabled: true
+chat-enabled: true
+actionbar-enabled: true
+prefix: '&dAuroraItems &8» &r'
+messages:
+  reload-success:
+    enabled: true
+    text: '&aКонфигурация сообщений перезагружена.'
+  reload-failed:
+    enabled: true
+    text: '&cНе удалось прочитать messages.yml. Предыдущие настройки продолжают работать. Проверьте YAML и консоль.'
+  generic-notice:
+    enabled: true
+    text: '{message}'
+  error-generic:
+    enabled: true
+    text: '&c{reason}'
+  retry-input:
+    enabled: true
+    text: '&7Повторите ввод или напишите «отмена».'
+  formatting-help:
+    enabled: true
+    text: '&eФорматирование: &f{codes} &7или MiniMessage: &f{tags}'
+  source-text:
+    enabled: true
+    text: '&7Исходный текст: &f{value}'
+  no-item-in-hand:
+    enabled: true
+    text: '&eВ руке нет предмета AuroraItems.'
+  item-id:
+    enabled: true
+    text: '&aID предмета: &f{id}'
+  reclaim-success:
+    enabled: true
+    text: '&aПривязанные предметы возвращены.'
+  reclaim-partial:
+    enabled: true
+    text: '&aЧасть предметов возвращена. &eДля остальных освободите место и повторите /auroraitems reclaim.'
+  item-given-other:
+    enabled: true
+    text: '&aПредмет выдан игроку {player}: {id} x{amount}'
+  item-copied:
+    enabled: true
+    text: '&aСоздана копия: {new_id}'
+  backup-created:
+    enabled: true
+    text: '&aРезервная копия: {file}'
+  item-restored:
+    enabled: true
+    text: '&aПредмет восстановлен.'
+  command-help:
+    enabled: true
+    text: '&e/auroraitems &7— меню; &egive <ID> [игрок] [количество]&7; &eid&7; &eupdate&7; &ecopy <ID> <новый_ID>&7; &ebackup&7; &erestore <архив> [ID]&7;
+      &ereclaim&7; &eexchange [ID]&7; &eupdateall [ID]&7; &edebug [ID]&7; &eautoupdate <true|false>&7; &ereload [all|items|messages|config]&7.'
+  command-failed:
+    enabled: true
+    text: '&cНе удалось выполнить команду. Подробности в консоли.'
+  item-given:
+    enabled: true
+    text: '&aВыдан предмет: &f{id} x{amount}'
+  item-updated:
+    enabled: true
+    text: '&aПредмет обновлён. Владелец, оставшиеся использования и износ сохранены.'
+  backup-created-gui:
+    enabled: true
+    text: '&aСоздана копия: {file}'
+  item-created:
+    enabled: true
+    text: '&aПредмет создан: &f{id}'
+  head-material-required:
+    enabled: true
+    text: '&cСначала выберите материал PLAYER_HEAD.'
+  already-saved:
+    enabled: true
+    text: '&aВсе изменения уже сохранены в items.yml.'
+  item-deleted:
+    enabled: true
+    text: '&aУдалён предмет: &f{id}'
+  input-cancel-hint:
+    enabled: true
+    text: '&7Для возврата в меню напишите &eотмена&7. Ввод скрыт от общего чата.'
+  texture-part-received:
+    enabled: true
+    text: '&eПринято символов: &f{count}&e. Пришлите следующую часть или &fготово&e для проверки. &7Отмена: отмена.'
+  edit-failed:
+    enabled: true
+    text: '&cОшибка редактирования. Подробности в консоли.'
+  placement-denied:
+    enabled: true
+    text: '&cЭтот предмет нельзя устанавливать.'
+  entity-placement-denied:
+    enabled: true
+    text: '&cЭтот предмет нельзя размещать.'
+  menu-failed:
+    enabled: true
+    text: '&cОшибка меню. Подробности в консоли.'
+  reclaim-full:
+    enabled: true
+    text: '&eЕсть сохранённые привязанные предметы. Освободите место и введите /auroraitems reclaim.'
+  input-search:
+    enabled: true
+    text: '&eВведите поиск. Дефис (-) сбрасывает фильтр.'
+  input-id:
+    enabled: true
+    text: '&eВведите ID: &f[a-z0-9_-], 1–48 символов.'
+  input-name:
+    enabled: true
+    text: '&eВведите название с форматированием. &7Дефис (-) сбрасывает название.'
+  input-head-texture:
+    enabled: true
+    text: '&eОтправьте basehead-<base64>. &7Можно частями несколькими сообщениями; дефис (-) — удалить.'
+  input-model:
+    enabled: true
+    text: '&eВведите CustomModelData: целое число >= 0. Дефис (-) — убрать.'
+  input-category:
+    enabled: true
+    text: '&eВведите название категории (до 40 символов). Дефис (-) — без категории.'
+  input-copy-id:
+    enabled: true
+    text: '&eВведите ID копии.'
+  input-enchantment-level:
+    enabled: true
+    text: '&eУровень {enchantment}: 1–32767. 0 — удалить.'
+  input-restore-id:
+    enabled: true
+    text: '&eИсходный ID занят. Введите новый ID для восстановления.'
+  input-use-limit:
+    enabled: true
+    text: '&eКоличество использований: 1–1000000, 0 — без ограничений.'
+  input-cooldown:
+    enabled: true
+    text: '&eПерезарядка в секундах: 0–86400 (можно дробное число).'
+  input-action-add:
+    enabled: true
+    text: '&e{example}. Переменная в командах: %player%.'
+  input-action-edit:
+    enabled: true
+    text: '&e{example}'
+  input-lore-add:
+    enabled: true
+    text: '&eВведите текст новой строки с форматированием.'
+  input-lore-edit:
+    enabled: true
+    text: '&eВведите новый текст строки {line}.'
+  input-material:
+    enabled: true
+    text: '&eВведите материал: &fDIAMOND_SWORD, PLAYER_HEAD, ...'
+  input-attribute-amount:
+    enabled: true
+    text: '&eВведите значение атрибута, например &f7 &eили &f0.15&e.'
+  error-duplicate-attribute-uuid:
+    enabled: true
+    text: '&cПовторный UUID модификатора: {id}'
+  error-save-failed:
+    enabled: true
+    text: '&cОшибка сохранения! Изменение отменено. Проверьте консоль и права на папку плагина.'
+  error-item-not-found:
+    enabled: true
+    text: '&cПредмет уже удалён или не существует: {id}'
+  error-usage-give:
+    enabled: true
+    text: '&c/auroraitems give <ID> [игрок] [количество]'
+  error-player-offline:
+    enabled: true
+    text: '&cИгрок не в сети.'
+  error-usage-copy:
+    enabled: true
+    text: '&c/auroraitems copy <ID> <новый_ID>'
+  error-usage-restore:
+    enabled: true
+    text: '&c/auroraitems restore <имя_архива.yml> [новый_ID]'
+  error-player-only:
+    enabled: true
+    text: '&cЭта операция доступна только игроку. Для give из консоли укажите имя игрока.'
+  error-inventory-full:
+    enabled: true
+    text: '&cОсвободите место в инвентаре: выдача отменена целиком.'
+  error-hold-custom-item:
+    enabled: true
+    text: '&cВозьмите предмет AuroraItems в основную руку.'
+  error-update-split-stack:
+    enabled: true
+    text: '&cСначала разделите стопку на отдельные предметы.'
+  error-invalid-copy-id:
+    enabled: true
+    text: '&cНекорректный новый ID.'
+  error-id-exists:
+    enabled: true
+    text: '&cТакой ID уже существует.'
+  error-archive-write-failed:
+    enabled: true
+    text: '&cНе удалось архивировать предмет. Удаление отменено.'
+  error-invalid-archive-name:
+    enabled: true
+    text: '&cНекорректное имя архива.'
+  error-invalid-archive:
+    enabled: true
+    text: '&cНекорректный архив предмета.'
+  error-restore-id-taken:
+    enabled: true
+    text: '&cID занят или некорректен. Укажите новый ID.'
+  error-search-too-long:
+    enabled: true
+    text: '&cПоиск: до 64 символов.'
+  error-backup-failed:
+    enabled: true
+    text: '&cНе удалось создать копию.'
+  error-invalid-id:
+    enabled: true
+    text: '&cID: 1–48 символов a-z, 0-9, _ или -.'
+  error-name-too-long:
+    enabled: true
+    text: '&cНазвание: не более 512 символов.'
+  error-category-too-long:
+    enabled: true
+    text: '&cДо 40 символов.'
+  error-archive-read-failed:
+    enabled: true
+    text: '&cНе удалось прочитать архив удалённых предметов.'
+  error-restore-failed:
+    enabled: true
+    text: '&cНе удалось восстановить архив: {reason}'
+  error-too-many-actions:
+    enabled: true
+    text: '&cНе более 32 действий на способность.'
+  error-action-not-found:
+    enabled: true
+    text: '&cДействие уже удалено.'
+  error-lore-line-not-found:
+    enabled: true
+    text: '&cСтрока уже удалена. Откройте описание заново.'
+  error-lore-concurrent-edit:
+    enabled: true
+    text: '&cОписание уже изменено другим редактором. Вернитесь к предмету и откройте описание заново.'
+  error-lore-too-many-lines:
+    enabled: true
+    text: '&cНе более 50 строк описания.'
+  error-lore-line-too-long:
+    enabled: true
+    text: '&cОдна строка: не более 512 символов.'
+  error-lore-too-long:
+    enabled: true
+    text: '&cОписание: не более 4096 символов суммарно.'
+  error-too-many-attributes:
+    enabled: true
+    text: '&cМаксимум 128 модификаторов на предмет.'
+  error-attribute-not-found:
+    enabled: true
+    text: '&cЭтот модификатор уже удалён.'
+  error-texture-too-long:
+    enabled: true
+    text: '&cТекстура слишком длинная. Буфер очищен, попробуйте снова.'
+  error-invalid-attribute-amount:
+    enabled: true
+    text: '&cНужно конечное число от -1000000000 до 1000000000.'
+  error-invalid-material:
+    enabled: true
+    text: '&cНеизвестный или недоступный материал предмета: {value}'
+  error-invalid-pending-item:
+    enabled: true
+    text: '&cНекорректный предмет в очереди возврата'
+  error-foreign-owner:
+    enabled: true
+    text: '&cЭто предмет другого владельца.'
+  error-invalid-enchantment:
+    enabled: true
+    text: '&cНеизвестное зачарование: {value}'
+  error-invalid-integer:
+    enabled: true
+    text: '&cНужно целое число от {min} до {max}.'
+  error-invalid-number:
+    enabled: true
+    text: '&cНужно число от {min} до {max}.'
+  error-invalid-action-text:
+    enabled: true
+    text: '&cДействие: 1–512 символов, без переноса строки.'
+  error-empty-command:
+    enabled: true
+    text: '&cВведите команду.'
+  error-invalid-effect-format:
+    enabled: true
+    text: '&cФормат: SPEED 2 10 (эффект, уровень, секунды).'
+  error-invalid-sound:
+    enabled: true
+    text: '&cНеизвестный звук. Пример: ENTITY_PLAYER_LEVELUP 1 1'
+  error-invalid-sound-format:
+    enabled: true
+    text: '&cФормат: ENTITY_PLAYER_LEVELUP 1 1 (звук, громкость, высота).'
+  error-invalid-particle:
+    enabled: true
+    text: '&cНеизвестная частица. Пример: FLAME 20'
+  error-invalid-particle-format:
+    enabled: true
+    text: '&cФормат: FLAME 20 или REDSTONE 20 #FF5500'
+  error-invalid-dust-format:
+    enabled: true
+    text: '&cФормат: REDSTONE 20 #FF5500'
+  error-particle-data-unsupported:
+    enabled: true
+    text: '&cВыберите частицу без дополнительных данных (FLAME, HEART, CLOUD...) либо REDSTONE.'
+  error-texture-required:
+    enabled: true
+    text: '&cНужна текстура basehead-<base64> (до 16000 символов).'
+  error-invalid-head-texture:
+    enabled: true
+    text: '&cНекорректный base64: ожидается текстура с URL textures.minecraft.net/texture/...'
+  drop-denied:
+    enabled: true
+    prefix: false
+    text: '&cЭтот предмет нельзя выбрасывать.'
+  transfer-denied:
+    enabled: true
+    prefix: false
+    text: '&cПривязанный предмет нельзя передавать или помещать в контейнер.'
+  cooldown-active:
+    enabled: true
+    prefix: false
+    text: '&cПерезарядка: {seconds}с'
+  uses-exhausted:
+    enabled: true
+    prefix: false
+    text: '&cИспользования закончились.'
+  uses-split-stack:
+    enabled: true
+    prefix: false
+    text: '&cРазделите этот предмет: ограниченные использования работают по одному экземпляру.'
+  status:
+    enabled: true
+    prefix: false
+    text: '&d{status}'
+  status-cooldown:
+    enabled: true
+    prefix: false
+    text: '{trigger}: {seconds}с'
+  status-uses:
+    enabled: true
+    prefix: false
+    text: 'Использований: {remaining}'
+  status-separator:
+    enabled: true
+    prefix: false
+    text: ' &8| &f'
+  no-permission:
+    enabled: true
+    text: '&cНет права {permission}.'
+  input-combat-effect:
+    enabled: true
+    text: '&eВведите тип немгновенного эффекта, например SLOWNESS.'
+  input-combat-level:
+    enabled: true
+    text: '&eВведите уровень эффекта: 1–255.'
+  input-combat-duration:
+    enabled: true
+    text: '&eВведите длительность в секундах: 0.05–3600.'
+  input-combat-cooldown:
+    enabled: true
+    text: '&eВведите перезарядку в секундах: 0–86400.'
+  input-combat-damage:
+    enabled: true
+    text: '&eВведите бонус базового урона в процентах: 0–9900 (например 15).'
+  error-combat-effect:
+    enabled: true
+    text: '&cНеизвестный или мгновенный эффект. Например: SLOWNESS.'
+  status-combat-cooldown:
+    enabled: true
+    text: '&bБоевой эффект: &f{seconds} сек.'
+  input-talent-value:
+    enabled: true
+    text: '&e{setting}: введите значение от {min} до {max}.'
+  status-talent-cooldown:
+    enabled: true
+    text: '&b{talent}: &f{seconds} сек.'
+  talent-name-lifesteal:
+    enabled: true
+    text: 'Вампиризм'
+  talent-name-execute:
+    enabled: true
+    text: 'Добивание'
+  talent-name-knockback:
+    enabled: true
+    text: 'Отбрасывание'
+  talent-name-ignite:
+    enabled: true
+    text: 'Огненный удар'
+
+  workshop-error:
+    enabled: true
+    text: '&c{reason}'
+  workshop-input:
+    enabled: true
+    text: '&eВведите в чат: {hint}'
+  workshop-info:
+    enabled: true
+    text: '&e{text}'
+  workshop-sync:
+    enabled: true
+    text: '&aОбновлено: {updated}. Пропущено: {skipped}.'
+  workshop-reloaded:
+    enabled: true
+    text: '&aНастройки перезагружены: {mode}.'
+  workshop-exchanged:
+    enabled: true
+    text: '&aПолучено: {id} ×{amount}.'
+  workshop-reward:
+    enabled: true
+    text: '&aНаграда: {id} ×{amount}.'
+
+  listener-status:
+    text: '&e{reason}'

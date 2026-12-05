@@ -1,0 +1,50 @@
+# Автообновление не пополняет использования и не ремонтирует предметы.
+auto-update-on-join: true
+auto-update-after-edit: false
+
+# Высокая сила нативного взрыва может вызвать лаги. Начинайте с 4–8.
+tnt-limits:
+  max-power: 64 # 0–128: реальный предел для любого настроенного TNT, включая старые установки
+  force-breaking-enabled: true
+  max-force-radius: 8 # 0–16: отдельный радиус добавления блоков из белого списка
+  max-forced-blocks: 2048 # 0–10000 добавленных блоков за взрыв
+  max-scanned-blocks: 40000 # 1–40000 проверенных позиций за взрыв
+
+# PvP-friendly defaults. A structure action can override these two policies.
+structures:
+  always-place: true # Не пропускать стены из-за сущностей; возможны застревание/удушье.
+  terrain-mode: KEEP # KEEP сохраняет блоки; REPLACE_SAFE заменяет оболочку; CLEAR_SAFE расчищает весь объём.
+  entity-mode: PUSH_INSIDE # PUSH_INSIDE, SKIP, DENY. Cancelled teleports are respected.
+  restrictions:
+    unrestricted-materials: true # Игнорировать семь проверок материалов ниже и allowed/blocked списки.
+    check-schematic-materials: false # false: не использовать старый белый список.
+    check-world-materials: false
+    deny-liquids: true
+    deny-gravity: true
+    deny-waterlogged: true
+    deny-bedrock: true
+    deny-barrier: true
+    block-entities: PRESERVE # PRESERVE: оставить клетки мира без изменения; REJECT: отказ.
+    allowed-materials: [] # Дополнения к белому списку, если он включён.
+    blocked-materials: [] # Явный запрет, действует даже при отключённых белых списках.
+  restoration:
+    after-cooldown: false # Устаревшая настройка: возврат начинается сразу после исчезновения структуры.
+    force: true # Вернуть исходные блоки даже после чужой правки. Может затереть постройку!
+    wait-for-entities: true # false: не ждать сущность, возможны застревание/удушье.
+
+interface:
+  heads: true # Custom MHF texture heads; no runtime network lookup.
+  sounds:
+    enabled: true
+    volume: 0.35
+    open: UI_BUTTON_CLICK
+    click: UI_BUTTON_CLICK
+    back: UI_BUTTON_CLICK
+    success: ENTITY_EXPERIENCE_ORB_PICKUP
+    error: BLOCK_NOTE_BLOCK_BASS
+    delete: BLOCK_NOTE_BLOCK_PLING
+  # Optional base64 skin overrides under textures: back, next, help, event, actions.
+
+# Только автоматические сообщения о КД, не маска предмета и не действия ACTIONBAR.
+cooldown:
+  actionbar: true
