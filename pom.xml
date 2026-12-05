@@ -1,0 +1,24 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>ru.aurora</groupId><artifactId>AuroraItems</artifactId><version>3.10.0</version>
+  <properties><maven.compiler.release>21</maven.compiler.release><project.build.sourceEncoding>UTF-8</project.build.sourceEncoding></properties>
+  <repositories><repository><id>papermc</id><url>https://repo.papermc.io/repository/maven-public/</url></repository><repository><id>enginehub</id><url>https://maven.enginehub.org/repo/</url></repository></repositories>
+  <dependencies>
+  <dependency><groupId>com.github.seeseemelk</groupId><artifactId>MockBukkit-v1.21</artifactId><version>3.133.2</version><scope>test</scope></dependency>
+    <dependency><groupId>io.papermc.paper</groupId><artifactId>paper-api</artifactId><version>1.21.1-R0.1-SNAPSHOT</version><scope>provided</scope></dependency>
+    <dependency><groupId>com.sk89q.worldguard</groupId><artifactId>worldguard-bukkit</artifactId><version>7.0.21</version><scope>provided</scope></dependency>
+    <dependency><groupId>net.kyori</groupId><artifactId>adventure-text-minimessage</artifactId><version>4.17.0</version></dependency>
+    <dependency><groupId>net.kyori</groupId><artifactId>adventure-text-serializer-legacy</artifactId><version>4.17.0</version></dependency>
+    <dependency><groupId>com.google.code.gson</groupId><artifactId>gson</artifactId><version>2.10</version><scope>provided</scope></dependency>
+    <dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId><version>5.10.2</version><scope>test</scope></dependency>
+  </dependencies>
+  <build><finalName>AuroraItems-3.10.0-paper-1.21.1</finalName><plugins>
+    <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId><version>3.13.0</version></plugin>
+    <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId><version>3.2.5</version><configuration><reuseForks>false</reuseForks><classpathDependencyExcludes><classpathDependencyExclude>org.spigotmc:spigot-api</classpathDependencyExclude><classpathDependencyExclude>local.verified:spigot-api</classpathDependencyExclude></classpathDependencyExcludes></configuration></plugin>
+    <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-shade-plugin</artifactId><version>3.6.0</version><executions><execution><phase>package</phase><goals><goal>shade</goal></goals><configuration>
+      <createDependencyReducedPom>false</createDependencyReducedPom>
+      <relocations><relocation><pattern>net.kyori</pattern><shadedPattern>ru.aurora.items.lib.kyori</shadedPattern></relocation><relocation><pattern>org.jetbrains.annotations</pattern><shadedPattern>ru.aurora.items.lib.annotations</shadedPattern></relocation></relocations>
+      <filters><filter><artifact>*:*</artifact><excludes><exclude>META-INF/*.SF</exclude><exclude>META-INF/*.RSA</exclude><exclude>META-INF/*.DSA</exclude><exclude>META-INF/versions/**</exclude><exclude>module-info.class</exclude></excludes></filter></filters>
+    </configuration></execution></executions></plugin>
+  </plugins></build>
+</project>
